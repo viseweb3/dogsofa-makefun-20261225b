@@ -13,7 +13,10 @@ def ell(x0, y0, x1, y1, **k): d.ellipse(box(x0, y0, x1, y1), **k)
 def rrect(x0, y0, x1, y1, r, **k): d.rounded_rectangle(box(x0, y0, x1, y1), radius=sc(r), **k)
 def poly(pts, **k): d.polygon([(sc(x), sc(y)) for x, y in pts], **k)
 def line(pts, fill, w=6): d.line([(sc(x), sc(y)) for x, y in pts], fill=fill, width=sc(w), joint="curve")
-def arc(x0, y0, x1, y1, a0, a1, fill, w=6): d.arc(box(x0, y0, x1, y1), a0, a1, fill=fill, width=sc(w))
+def arc(x0, y0, x1, y1, a0, a1, fill, w=6):
+    # normalize wrap-around arcs so every Pillow version draws them the same
+    if a1 < a0: a1 += 360
+    d.arc(box(x0, y0, x1, y1), a0, a1, fill=fill, width=sc(w))
 
 INK = (74, 48, 32)
 # wall + floor
